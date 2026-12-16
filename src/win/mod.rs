@@ -2,6 +2,7 @@
 
 pub mod autostart;
 pub mod ipc;
+pub mod settings;
 pub mod system;
 pub mod tray;
 pub mod wallpaper;

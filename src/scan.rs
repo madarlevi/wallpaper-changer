@@ -116,6 +116,18 @@ fn collect_images(
     }
 }
 
+/// `Group / file.png`, for tooltips, notifications and the settings window.
+pub fn image_label(path: &Path) -> String {
+    let file = path
+        .file_name()
+        .map(|f| f.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    match path.parent().and_then(|p| p.file_name()) {
+        Some(parent) => format!("{} / {file}", parent.to_string_lossy()),
+        None => file,
+    }
+}
+
 pub fn is_image(path: &Path, extensions: &[String]) -> bool {
     path.extension()
         .and_then(|e| e.to_str())

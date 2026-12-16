@@ -125,3 +125,35 @@ fn state_roundtrip_and_corruption() {
     std::fs::write(&path, "{not json").unwrap();
     assert_eq!(AppState::load(&path), AppState::default());
 }
+
+#[test]
+fn image_label_shows_group_and_file() {
+    use wallpaper_changer::scan::image_label;
+    assert_eq!(
+        image_label(std::path::Path::new("C:/Képek/Avatar/1.png")),
+        "Avatar / 1.png"
+    );
+    assert_eq!(image_label(std::path::Path::new("1.png")), "1.png");
+}
+
+#[test]
+fn log_timestamp_is_utc() {
+    use std::time::{Duration, UNIX_EPOCH};
+    use wallpaper_changer::log::utc_timestamp;
+    assert_eq!(utc_timestamp(UNIX_EPOCH), "1970-01-01 00:00:00Z");
+    let t = UNIX_EPOCH + Duration::from_secs(1_797_379_200 + 3_723);
+    assert_eq!(utc_timestamp(t), "2026-12-16 01:02:03Z");
+}
+
+#[test]
+fn log_file_is_written_and_capped() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("log.txt");
+    for i in 0..3_000 {
+        wallpaper_changer::log::write(&path, &format!("hiba ő ű {} {i}", "x".repeat(100)));
+    }
+    let len = std::fs::metadata(&path).unwrap().len();
+    assert!(len < 300 * 1024, "log too big: {len}");
+    let text = std::fs::read_to_string(&path).unwrap();
+    assert!(text.ends_with(" 2999\n"));
+}
