@@ -84,7 +84,7 @@ pub fn scan_mode(folder: &Path, sel: &Selection) -> std::io::Result<Vec<Group>> 
         _ => {}
     }
 
-    groups.sort_by(|a, b| a.key.to_lowercase().cmp(&b.key.to_lowercase()));
+    groups.sort_by_key(|g| g.key.to_lowercase());
     Ok(groups)
 }
 
