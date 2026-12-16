@@ -72,7 +72,10 @@ pub fn apply(images: &[PathBuf], fit: FitStyle) -> Result<(), String> {
     // Diagnostics: do everything except actually touching the desktop.
     if let Some(log) = std::env::var_os("WALLPAPER_CHANGER_DRY_RUN") {
         let list: Vec<String> = images.iter().map(|p| p.display().to_string()).collect();
-        crate::log::write(Path::new(&log), &format!("dry-run {fit:?}: {}", list.join(" | ")));
+        crate::log::write(
+            Path::new(&log),
+            &format!("dry-run {fit:?}: {}", list.join(" | ")),
+        );
         return Ok(());
     }
     match apply_com(images, fit) {
