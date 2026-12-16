@@ -14,6 +14,12 @@ fn main() {
         --reload     beállítások újratöltése\n\
         --exit       kilépés";
 
+    // There is no console, so make sure a crash leaves a trace in the log file.
+    let log_file = wallpaper_changer::paths::Paths::resolve().log_file;
+    std::panic::set_hook(Box::new(move |info| {
+        wallpaper_changer::log::write(&log_file, &format!("PANIC: {info}"));
+    }));
+
     let arg = std::env::args().nth(1);
     let send = |cmd: ipc::Command| {
         if !ipc::send(cmd) {
