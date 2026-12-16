@@ -27,9 +27,9 @@ fn main() {
             }
         }
         Some("--settings") => {
-            // Until the settings window exists: open config.toml in the default editor.
-            let paths = wallpaper_changer::paths::Paths::resolve();
-            system::open_path(&paths.config_file);
+            if let Err(e) = wallpaper_changer::win::settings::run() {
+                system::message_box(&format!("A beállítások ablak nem nyitható meg: {e}"), true);
+            }
         }
         Some("--next") => send(ipc::Command::Next),
         Some("--prev") => send(ipc::Command::Previous),

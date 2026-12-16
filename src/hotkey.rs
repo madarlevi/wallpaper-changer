@@ -107,23 +107,22 @@ fn vk_from_name(name: &str) -> Option<u32> {
         _ => {}
     }
     let mut chars = lower.chars();
-    if let (Some(c), None) = (chars.next(), chars.next()) {
-        if c.is_ascii_alphanumeric() {
-            return Some(c.to_ascii_uppercase() as u32);
-        }
+    if let (Some(c), None) = (chars.next(), chars.next())
+        && c.is_ascii_alphanumeric()
+    {
+        return Some(c.to_ascii_uppercase() as u32);
     }
-    if let Some(num) = lower.strip_prefix('f').and_then(|n| n.parse::<u32>().ok()) {
-        if (1..=24).contains(&num) {
-            return Some(0x70 + num - 1);
-        }
+    if let Some(num) = lower.strip_prefix('f').and_then(|n| n.parse::<u32>().ok())
+        && (1..=24).contains(&num)
+    {
+        return Some(0x70 + num - 1);
     }
     if let Some(num) = lower
         .strip_prefix("num")
         .and_then(|n| n.parse::<u32>().ok())
+        && num <= 9
     {
-        if num <= 9 {
-            return Some(0x60 + num);
-        }
+        return Some(0x60 + num);
     }
     None
 }

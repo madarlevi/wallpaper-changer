@@ -2,13 +2,14 @@
 name = "wallpaper-changer"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.94"
 description = "Lightweight Windows tray app that rotates wallpapers by groups and modes"
 license = "GPL-3.0-only"
 repository = "https://github.com/madarlevi/wallpaper-changer"
 publish = false
 
 [dependencies]
+eframe = { version = "0.35", default-features = false, features = ["glow", "default_fonts"] }
 fastrand = "2.5.0"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"

@@ -5,13 +5,13 @@ use crate::config::{Config, MultiMonitor, TrayClick};
 use crate::history::Round;
 use crate::hotkey::{Hotkey, MOD_NOREPEAT};
 use crate::paths::Paths;
-use crate::scan::scan_mode;
+use crate::scan::{image_label, scan_mode};
 use crate::state::AppState;
 use crate::win::ipc::{self, Command, TRAY_CLASS, WM_TRAY};
 use crate::win::system::{self, copy_wide, now_unix};
 use crate::win::{autostart, wallpaper};
 use std::cell::RefCell;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM};
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -699,6 +699,7 @@ impl App {
 
         let c = &self.config;
         let new_pick_needed = old.active_mode != c.active_mode
+            || old.active().folder != c.active().folder
             || old.display.multi_monitor != c.display.multi_monitor;
         let display_changed = old.display != c.display;
         let interval = c.timing.interval_secs;
@@ -710,10 +711,10 @@ impl App {
             self.navigate(Nav::Auto);
         } else if display_changed {
             // Only the fit changed: re-apply the current images with the new position.
-            if let Some(round) = self.state.history.current().cloned() {
-                if let Err(e) = self.show(round) {
-                    self.error(&e);
-                }
+            if let Some(round) = self.state.history.current().cloned()
+                && let Err(e) = self.show(round)
+            {
+                self.error(&e);
             }
         }
         self.update_icon();
@@ -758,16 +759,4 @@ impl App {
 /// After a failed manual change there may be no schedule at all; make sure one exists.
 fn result_failed_schedule(state: &AppState) -> bool {
     state.next_change_unix.is_none_or(|t| t <= now_unix())
-}
-
-/// `Group / file.png` for tooltips and notifications.
-fn image_label(path: &Path) -> String {
-    let file = path
-        .file_name()
-        .map(|f| f.to_string_lossy().into_owned())
-        .unwrap_or_default();
-    match path.parent().and_then(|p| p.file_name()) {
-        Some(parent) => format!("{} / {file}", parent.to_string_lossy()),
-        None => file,
-    }
 }

@@ -11,16 +11,16 @@ pub fn write(path: &Path, msg: &str) {
     if let Some(dir) = path.parent() {
         let _ = std::fs::create_dir_all(dir);
     }
-    if std::fs::metadata(path).is_ok_and(|m| m.len() > MAX_LOG_BYTES) {
-        if let Ok(bytes) = std::fs::read(path) {
-            // Cut at a line break after the midpoint (byte based: safe for UTF-8).
-            let mid = bytes.len() / 2;
-            let start = bytes[mid..]
-                .iter()
-                .position(|&b| b == b'\n')
-                .map_or(bytes.len(), |i| mid + i + 1);
-            let _ = std::fs::write(path, &bytes[start..]);
-        }
+    if std::fs::metadata(path).is_ok_and(|m| m.len() > MAX_LOG_BYTES)
+        && let Ok(bytes) = std::fs::read(path)
+    {
+        // Cut at a line break after the midpoint (byte based: safe for UTF-8).
+        let mid = bytes.len() / 2;
+        let start = bytes[mid..]
+            .iter()
+            .position(|&b| b == b'\n')
+            .map_or(bytes.len(), |i| mid + i + 1);
+        let _ = std::fs::write(path, &bytes[start..]);
     }
     if let Ok(mut f) = std::fs::OpenOptions::new()
         .create(true)
