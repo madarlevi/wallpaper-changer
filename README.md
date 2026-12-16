@@ -17,10 +17,15 @@ választ. Így ugyanaz a csoport nem jön túl gyakran, a sorrend mégis kiszám
 
 ## Telepítés
 
-1. Töltsd le a legfrissebb `wallpaper-changer-vX.Y.Z-windows-x64.zip` fájlt a
-   [Releases](https://github.com/madarlevi/wallpaper-changer/releases) oldalról.
-2. Csomagold ki egy állandó helyre, pl. `%LOCALAPPDATA%\Programs\WallpaperChanger\`.
-3. Indítsd el a `wallpaper-changer.exe`-t. Első indításkor megnyílik a beállítások ablak.
+1. Töltsd le a legfrissebb `wallpaper-changer-vX.Y.Z-setup.exe` telepítőt a
+   [Releases](https://github.com/madarlevi/wallpaper-changer/releases) oldalról, és futtasd.
+   - Nem kell hozzá rendszergazdai jog. A program a `%LOCALAPPDATA%\Programs\WallpaperChanger\` mappába települ.
+   - A Start menübe két parancsikon kerül: *Háttérkép váltó* és *Beállítások*.
+   - Frissítéshez egyszerűen futtasd az újabb telepítőt. Ez leállítja a futó példányt, és megtartja a beállításaidat.
+   - Eltávolítás a Windows *Alkalmazások* listájából. Ekkor a program az automatikus indítást is törli, a beállítások törlését pedig megkérdezi.
+2. Első indításkor megnyílik a beállítások ablak, ahol megadhatod a mappádat.
+
+Telepítő nélkül is használható: a `…-windows-x64.zip` fájlt csomagold ki bárhová, és indítsd el a `wallpaper-changer.exe`-t.
 
 Az ikon a tálca jobb oldalán jelenik meg, a Wi-Fi és az akkumulátor mellett (ha nem látod, a `^` nyíl alatt van).
 Ha eddig a Windows diavetítését használtad, állítsd át a hátteret *Kép* típusúra
@@ -123,8 +128,12 @@ Ezért a tálca-folyamatba az OpenGL-overlay programok (pl. RivaTuner) sem épü
 1. Emeld meg a verziót a `Cargo.toml`-ban (és frissítsd a `Cargo.lock`-ot), majd PR-ben merge-eld.
 2. `git tag v0.2.0 && git push origin v0.2.0`
 
-A [Release workflow](.github/workflows/release.yml) lefuttatja a teszteket, buildel, és feltölti a zip-et,
-az exe-t és a SHA256 ellenőrzőösszegeket egy új GitHub Release-be.
+A [Release workflow](.github/workflows/release.yml) lefuttatja a teszteket, buildel, és egy új GitHub Release-be feltölti:
+- a telepítőt (Inno Setup, [installer/](installer/));
+- a zip-et és az exe-t;
+- a SHA256 ellenőrzőösszegeket.
+
+A telepítő helyben is elkészíthető: `cargo build --release; ./installer/build.ps1`.
 
 ## Licenc
 

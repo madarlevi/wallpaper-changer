@@ -34,6 +34,10 @@ jobs:
       - name: Build
         run: cargo build --release --locked
 
+      - name: Build installer
+        shell: pwsh
+        run: ./installer/build.ps1
+
       - name: Package
         shell: pwsh
         run: |
