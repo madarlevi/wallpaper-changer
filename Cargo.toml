@@ -6,7 +6,22 @@ rust-version = "1.94"
 description = "Lightweight Windows tray app that rotates wallpapers by groups and modes"
 license = "GPL-3.0-only"
 repository = "https://github.com/madarlevi/wallpaper-changer"
-publish = false
+homepage = "https://github.com/madarlevi/wallpaper-changer"
+readme = "README.md"
+keywords = ["wallpaper", "windows", "tray", "desktop", "background"]
+categories = ["gui", "os::windows-apis"]
+include = [
+    "/src/**/*",
+    "/tests/**/*",
+    "/assets/**/*",
+    "/build.rs",
+    "/LICENSE",
+    "/README.md",
+]
+
+[package.metadata.docs.rs]
+default-target = "x86_64-pc-windows-msvc"
+targets = ["x86_64-pc-windows-msvc"]
 
 [dependencies]
 eframe = { version = "0.35", default-features = false, features = ["glow", "default_fonts"] }
